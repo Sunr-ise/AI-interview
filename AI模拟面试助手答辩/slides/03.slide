@@ -1,0 +1,141 @@
+<Slide style={{ background: '#FFFFFF', padding: '20px 40px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 96 }}>
+      <Box style={{ width: 8, height: 56, background: '#1E4FA8' }} />
+      <Box>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>项目总览</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>System Overview · 一次完整训练的业务闭环</Text>
+      </Box>
+      <Box style={{ marginLeft: 'auto', flexDirection: 'row', gap: 28 }}>
+        <Box style={{ alignItems: 'center' }}>
+          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8' }}>5</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>面试阶段</Text>
+        </Box>
+        <Box style={{ alignItems: 'center' }}>
+          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8' }}>10</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>业务模块</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 487, flexDirection: 'column' }}>
+      <Box style={{ height: 150, flexDirection: 'row', alignItems: 'center' }}>
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230', marginTop: 12 }}>注册登录</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>手机号 + 验证码</Text>
+          </Box>
+          <Box style={{ width: 20, height: 2, background: '#D6DCE5', marginTop: 20 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230', marginTop: 12 }}>上传简历</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>解析并结构化</Text>
+          </Box>
+          <Box style={{ width: 20, height: 2, background: '#D6DCE5', marginTop: 20 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230', marginTop: 12 }}>配置岗位</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>抽取技能要求</Text>
+          </Box>
+          <Box style={{ width: 20, height: 2, background: '#D6DCE5', marginTop: 20 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#0E3F8C', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>4</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginTop: 12 }}>语音面试</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>五阶段 · 可追问</Text>
+          </Box>
+          <Box style={{ width: 20, height: 2, background: '#D6DCE5', marginTop: 20 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>5</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230', marginTop: 12 }}>评估报告</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>逐题点评 + 范例</Text>
+          </Box>
+          <Box style={{ width: 20, height: 2, background: '#D6DCE5', marginTop: 20 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 20, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>6</Text>
+            </Box>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230', marginTop: 12 }}>专项训练</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>针对薄弱项再来</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 18 }} />
+      <Box style={{ height: 319, flexDirection: 'row', gap: 20 }}>
+        <Box style={{ width: '56%', background: '#F0F5FC', padding: '18px 22px' }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>五阶段结构化面试流程</Text>
+          <Box style={{ marginTop: 14, flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Box style={{ width: 46, height: 26, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>P1</Text>
+              </Box>
+              <Text style={{ fontSize: 20, color: '#1A2230' }}>开场自我介绍 · 建立第一印象</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Box style={{ width: 46, height: 26, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>P2</Text>
+              </Box>
+              <Text style={{ fontSize: 20, color: '#1A2230' }}>项目经历深挖 · 考察真实贡献</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Box style={{ width: 46, height: 26, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>P3</Text>
+              </Box>
+              <Text style={{ fontSize: 20, color: '#1A2230' }}>专业技能考察 · 原理与实践深度</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Box style={{ width: 46, height: 26, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>P4</Text>
+              </Box>
+              <Text style={{ fontSize: 20, color: '#1A2230' }}>行为与抗压 · 冲突、失败、紧急</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Box style={{ width: 46, height: 26, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>P5</Text>
+              </Box>
+              <Text style={{ fontSize: 20, color: '#1A2230' }}>候选人反问 · 收尾表现</Text>
+            </Box>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', padding: '18px 22px' }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>技术选型</Text>
+          <Box style={{ marginTop: 14, flexDirection: 'column', gap: 12 }}>
+            <Box>
+              <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>后端</Text>
+              <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 3 }}>FastAPI + SQLAlchemy 异步 + MySQL 8</Text>
+            </Box>
+            <Box>
+              <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>前端</Text>
+              <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 3 }}>Vue 3 + TypeScript + Vite</Text>
+            </Box>
+            <Box>
+              <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>AI 适配层</Text>
+              <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 3 }}>LLM / ASR / TTS / PII 统一抽象</Text>
+            </Box>
+            <Box>
+              <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>语音交互</Text>
+              <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 3 }}>浏览器原生语音合成与识别</Text>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 24 }} />
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>AI 模拟面试助手 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>03 / 09</Text>
+    </Box>
+  </Box>
+</Slide>

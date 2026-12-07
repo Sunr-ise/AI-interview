@@ -1,0 +1,70 @@
+<Slide style={{ background: '#FFFFFF', padding: '20px 40px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 96 }}>
+      <Box style={{ width: 8, height: 56, background: '#1E4FA8' }} />
+      <Box>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>立项背景</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>Why we build it · 从三个真实痛点出发</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 487, flexDirection: 'row', gap: 24 }}>
+      <Box style={{ width: 350, background: '#F0F5FC', padding: '24px 22px', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.6 }}>
+          面试是唯一<br />没有标准答案<br />却决定结果的考试
+        </Text>
+        <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.7 }}>
+          但大多数人上场前，从来没有完整地练过一次，也不知道自己输在哪里。
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', gap: 16, padding: '16px 18px', background: '#FFFFFF', border: '1px solid #D6DCE5' }}>
+          <Box style={{ width: 34, height: 34, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>01</Text>
+          </Box>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>缺少真实机会，且练完没有反馈</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>
+              真实面试机会有限、试错成本高；自己练完没人指出好在哪、差在哪，改进无从下手。
+            </Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16, padding: '16px 18px', background: '#FFFFFF', border: '1px solid #D6DCE5' }}>
+          <Box style={{ width: 34, height: 34, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>02</Text>
+          </Box>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>真人模拟成本高，无法反复练</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>
+              请人帮忙需要协调时间，难以按同一标准重复练习，更不可能针对同一岗位练上多轮。
+            </Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16, padding: '16px 18px', background: '#FFFFFF', border: '1px solid #D6DCE5' }}>
+          <Box style={{ width: 34, height: 34, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>03</Text>
+          </Box>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>现有工具以题库为主，缺少交互</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>
+              多为静态题库与面经，没有对话式追问，不会针对你的简历提问，反馈也不够可执行。
+            </Text>
+          </Box>
+        </Box>
+        <Box style={{ background: '#0E3F8C', padding: '14px 20px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 6, height: 30, background: '#FFC107' }} />
+          <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>
+            立项目标：能追问、会针对你的简历提问、给出可执行反馈，且可以反复练
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 24 }} />
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>AI 模拟面试助手 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>02 / 09</Text>
+    </Box>
+  </Box>
+</Slide>

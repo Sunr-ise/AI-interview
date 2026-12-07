@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模拟面试 AI 助手 · 交互原型</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 先于样式生效写入主题与登录态，避免深色偏好/已登录状态下的白屏或闪跳 */
+  (function () {
+    try {
+      var t = localStorage.getItem('ai-interview-theme');
+      if (!t && window.matchMedia) {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      var a = localStorage.getItem('ai-interview-auth');
+      var authed = !!a && a !== 'null';
+      document.documentElement.setAttribute('data-authed', authed ? '1' : '0');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.setAttribute('data-authed', '0');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ---------- 侧边栏 ---------- -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">面</div>
+      <div>
+        <div class="brand-name">模拟面试 AI</div>
+        <div class="brand-sub">Interview Copilot</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">练习</div>
+        <div class="nav-item active" data-page="home"><span class="ic">◱</span>工作台</div>
+        <div class="nav-item" data-page="resume"><span class="ic">▤</span>简历管理</div>
+        <div class="nav-item" data-page="setup"><span class="ic">◎</span>发起面试</div>
+        <div class="nav-item" data-page="interview"><span class="ic">◉</span>面试进行中</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">结果</div>
+        <div class="nav-item" data-page="report"><span class="ic">▦</span>评估报告</div>
+        <div class="nav-item" data-page="growth"><span class="ic">◔</span>成长档案</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">内容与账户</div>
+        <div class="nav-item" data-page="content"><span class="ic">▣</span>内容中心</div>
+        <div class="nav-item" data-page="membership"><span class="ic">◈</span>会员中心</div>
+        <div class="nav-item" data-page="settings"><span class="ic">⚙</span>设置与隐私</div>
+      </div>
+
+      <div class="nav-group" id="navOpsGroup">
+        <div class="nav-group-title">运营</div>
+        <div class="nav-item" data-page="admin" id="navAdmin"><span class="ic">◫</span>运营后台</div>
+        <div class="nav-item" data-page="login" id="navLogin"><span class="ic">⎋</span>登录 / 注册页</div>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="quota-box">
+        <div class="q-title"><span>本月面试额度</span><span id="quotaPlanTag">免费版</span></div>
+        <div class="q-num" id="quotaNum">1<small> / 3 次</small></div>
+        <div class="bar" style="margin-top:8px"><i id="quotaBar" style="width:33%"></i></div>
+        <button class="btn btn-sm btn-block" id="quotaUpgradeBtn" style="margin-top:10px" onclick="go('membership')">升级会员解锁不限次</button>
+      </div>
+      <div class="user-badge" id="userBadge" style="display:none"></div>
+    </div>
+  </aside>
+
+  <!-- ---------- 主区 ---------- -->
+  <div class="main">
+    <div class="topbar">
+      <div><h2 id="pageTitle">工作台</h2></div>
+      <div class="topbar-right">
+        <span class="crumb" id="pageCrumb">首页 / 工作台</span>
+        <span class="badge badge-ok badge-dot">服务正常</span>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换深色 / 浅色" aria-label="切换深色或浅色主题">
+          <span class="tt-ic" id="themeIcon">☾</span><span class="tt-tx" id="themeText">深色</span>
+        </button>
+        <div class="row" style="gap:6px">
+          <div class="brand-mark" style="width:26px;height:26px;font-size:13px">李</div>
+          <span class="t-sm strong">李明</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1. 工作台 ============ -->
+    <section class="page active" id="page-home">
+      <div class="page-inner">
+
+        <div class="hero">
+          <div class="hero-main">
+            <h2>早上好，李明。今天也要练一场吗？</h2>
+            <p>你当前的目标是「前端工程师 · 字节跳动」，已练习 8 场，最近一次 73 分。</p>
+            <div class="hero-meta">
+              <div><div class="hm-v">8</div><div class="hm-l">累计面试场次</div></div>
+              <div><div class="hm-v">73</div><div class="hm-l">最近一次得分</div></div>
+              <div><div class="hm-v">+5.2</div><div class="hm-l">较首场提升</div></div>
+              <div><div class="hm-v">2h 14m</div><div class="hm-l">累计练习时长</div></div>
+            </div>
+          </div>
+          <button class="btn btn-lg" onclick="go('setup')">开始模拟面试</button>
+        </div>
+
+        <div class="quick-grid mt16">
+          <button class="quick-card" onclick="go('resume')">
+            <div class="qc-ic" style="background:var(--brand-50);color:var(--brand-600)">▤</div>
+            <b>上传 / 更新简历</b><span>解析后用于生成追问</span>
+          </button>
+          <button class="quick-card" onclick="go('setup')">
+            <div class="qc-ic" style="background:var(--purple-50);color:var(--purple-600)">◎</div>
+            <b>配置面试官</b><span>人设 · 难度 · 音色</span>
+          </button>
+          <button class="quick-card" onclick="go('growth')">
+            <div class="qc-ic" style="background:var(--ok-50);color:var(--ok-600)">◔</div>
+            <b>查看成长曲线</b><span>六维能力变化趋势</span>
+          </button>
+          <button class="quick-card" onclick="go('content')">
+            <div class="qc-ic" style="background:var(--warn-50);color:var(--warn-600)">▣</div>
+            <b>题库与面经</b><span>按薄弱维度推荐</span>
+          </button>
+        </div>
+
+        <div class="grid g-side mt16">
+          <div class="card">
+            <div class="card-head">
+              <h3>最近面试报告</h3><span class="sub">共 8 场</span>
+              <div class="right"><button class="btn btn-sm btn-ghost" onclick="go('growth')">查看全部</button></div>
+            </div>
+            <div class="card-body" style="padding-top:6px">
+              <div class="list-item">
+                <div style="width:44px;text-align:center"><div style="font-size:19px;font-weight:700" class="mono">73</div><div class="t-xs dim">B</div></div>
+                <div class="li-main">
+                  <div class="li-title">前端工程师 · 字节跳动</div>
+                  <div class="li-sub">2026-08-31 21:14 · 18 分 42 秒 · 11 题 · 技术专家型</div>
+                </div>
+                <span class="chip chip-ok">已提升</span>
+                <button class="btn btn-sm btn-outline-brand" onclick="go('report')">查看报告</button>
+              </div>
+              <div class="list-item">
+                <div style="width:44px;text-align:center"><div style="font-size:19px;font-weight:700" class="mono">68</div><div class="t-xs dim">C</div></div>
+                <div class="li-main">
+                  <div class="li-title">前端开发 · 腾讯</div>
+                  <div class="li-sub">2026-08-28 20:02 · 16 分 08 秒 · 10 题 · 压力型</div>
+                </div>
+                <span class="chip chip-warn">持平</span>
+                <button class="btn btn-sm" onclick="go('report')">查看报告</button>
+              </div>
+              <div class="list-item">
+                <div style="width:44px;text-align:center"><div style="font-size:19px;font-weight:700" class="mono">70</div><div class="t-xs dim">B</div></div>
+                <div class="li-main">
+                  <div class="li-title">前端工程师 · 字节跳动</div>
+                  <div class="li-sub">2026-08-25 22:31 · 19 分 55 秒 · 12 题 · 温和引导型</div>
+                </div>
+                <span class="chip chip-ok">已提升</span>
+                <button class="btn btn-sm" onclick="go('report')">查看报告</button>
+              </div>
+              <div class="list-item">
+                <div style="width:44px;text-align:center"><div style="font-size:19px;font-weight:700" class="mono">65</div><div class="t-xs dim">C</div></div>
+                <div class="li-main">
+                  <div class="li-title">前端工程师 · 阿里巴巴</div>
+                  <div class="li-sub">2026-08-21 19:47 · 15 分 20 秒 · 9 题 · HR 风格型</div>
+                </div>
+                <span class="chip chip-danger">下降</span>
+                <button class="btn btn-sm" onclick="go('report')">查看报告</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head"><h3>能力雷达</h3><span class="sub">最近一场</span></div>
+              <div class="card-body" style="padding:8px 12px 12px">
+                <svg id="homeRadar" class="chart" viewBox="0 0 300 250"></svg>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>薄弱维度</h3><span class="badge badge-warn">需重点突破</span></div>
+              <div class="card-body" style="padding-top:8px">
+                <div class="weak-item">
+                  <div style="flex:1">
+                    <div class="row-between"><span class="t-sm strong">沟通表达与语音表现</span><span class="t-sm mono strong" style="color:var(--warn-600)">58</span></div>
+                    <div class="bar danger mt8"><i style="width:58%"></i></div>
+                    <div class="t-xs dim mt8">连续 4 场低于基准线 70</div>
+                  </div>
+                </div>
+                <div class="weak-item">
+                  <div style="flex:1">
+                    <div class="row-between"><span class="t-sm strong">经历真实性与细节支撑</span><span class="t-sm mono strong" style="color:var(--warn-600)">72</span></div>
+                    <div class="bar warn mt8"><i style="width:72%"></i></div>
+                    <div class="t-xs dim mt8">项目描述缺少量化结果</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-block mt12" onclick="go('content')">针对性练习推荐</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 2. 简历管理 ============ -->
+    <section class="page" id="page-resume">
+      <div class="page-inner wide">
+        <div class="grid g-side-l">
+
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <h3>我的简历</h3>
+                <div class="right"><span class="t-xs dim" id="resumeCountLabel">1 / 2 份（免费版）</span></div>
+              </div>
+              <div class="card-body">
+                <div class="resume-file active" onclick="selectResume(this)">
+                  <div class="rf-ic">PDF</div>
+                  <div class="rf-main">
+                    <div class="rf-title">李明-前端工程师-3年.pdf</div>
+                    <div class="rf-sub">2026-08-30 上传 · 解析完成</div>
+                  </div>
+                  <span class="badge badge-ok">已解析</span>
+                </div>
+                <div class="upload-zone" onclick="openResumeUpload()">
+                  <div class="uz-ic">＋</div>
+                  <b>上传新简历</b>
+                  <span>支持 PDF / Word / 图片，单文件 ≤ 10MB</span>
+                </div>
+                <div class="notice warn mt16" style="font-size:12.5px">
+                  <span class="ic">ⓘ</span>
+                  <div>免费版仅可保存 2 份简历。<button class="btn btn-sm btn-outline-brand" style="height:22px;padding:0 8px;margin:0 4px" onclick="go('membership')">升级会员</button>解锁不限份数与完整诊断。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>目标岗位</h3><div class="right"><button class="btn btn-sm" onclick="openNewJobModal()">＋ 新建岗位</button></div></div>
+              <div class="card-body" style="padding-top:6px" id="resumeJobList"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <h3>解析结果</h3>
+                <span class="badge badge-ok badge-dot">结构化完成</span>
+                <div class="right">
+                  <button class="btn btn-sm">编辑校正</button>
+                  <button class="btn btn-sm btn-ghost" onclick="toast('已重新解析')">重新解析</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="row-between mb16">
+                  <div>
+                    <div style="font-size:17px;font-weight:650">李明</div>
+                    <div class="t-sm muted">3 年经验 · 本科 · 计算机科学与技术 · 138****6721</div>
+                  </div>
+                  <span class="badge badge-brand">解析置信度 96%</span>
+                </div>
+
+                <div class="parse-block">
+                  <div class="pb-head"><span class="pb-title">教育经历</span><span class="pb-sub">浙江工业大学 · 本科 · 2019-2023</span></div>
+                </div>
+                <div class="parse-block">
+                  <div class="pb-head"><span class="pb-title">工作经历 · 某某科技</span><span class="pb-sub">前端工程师 · 2023.07 - 至今</span></div>
+                  <div class="pb-body">负责中后台系统前端开发，主导组件库建设与性能优化专项。</div>
+                </div>
+                <div class="parse-block">
+                  <div class="pb-head">
+                    <span class="pb-title">项目经历 · 可视化搭建平台</span>
+                    <span class="pb-sub">核心开发</span>
+                    <span class="chip chip-brand">考察点 ×3</span>
+                  </div>
+                  <div class="pb-body">基于 React 实现拖拽式页面搭建，支持组件市场与模板复用，服务 5 条业务线。</div>
+                </div>
+                <div class="parse-block">
+                  <div class="pb-head">
+                    <span class="pb-title">项目经历 · 组件库重构</span>
+                    <span class="pb-sub">负责人</span>
+                    <span class="chip chip-brand">考察点 ×2</span>
+                  </div>
+                  <div class="pb-body">将历史组件迁移至 TypeScript，补充单元测试，统一设计 token 体系。</div>
+                </div>
+
+                <div class="sep"></div>
+                <div class="t-sm strong mb8">技能标签</div>
+                <div class="row wrap">
+                  <span class="chip chip-brand">React</span>
+                  <span class="chip chip-brand">TypeScript</span>
+                  <span class="chip chip-brand">Vue3</span>
+                  <span class="chip">Webpack</span>
+                  <span class="chip">性能优化</span>
+                  <span class="chip">Node.js</span>
+                  <span class="chip">可视化</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>简历诊断</h3><span class="sub" id="diagLabel">简版（免费版）</span>
+                <div class="right"><span class="badge badge-warn">综合评分 74</span></div>
+              </div>
+              <div class="card-body" style="padding-top:6px">
+                <div class="diag-item">
+                  <div class="diag-ic good">✓</div>
+                  <div>
+                    <div class="t-sm strong">技术栈与目标岗位高度匹配</div>
+                    <div class="t-sm muted">React、TypeScript 均命中 JD 核心要求，建议保留在简历前 1/3 位置。</div>
+                  </div>
+                </div>
+                <div class="diag-item">
+                  <div class="diag-ic warn">!</div>
+                  <div>
+                    <div class="t-sm strong">项目描述缺少量化结果</div>
+                    <div class="t-sm muted">「组件库重构」未说明覆盖率与构建耗时变化，面试中极易被追问到卡壳。</div>
+                  </div>
+                </div>
+                <div class="diag-item">
+                  <div class="diag-ic bad">×</div>
+                  <div>
+                    <div class="t-sm strong">个人贡献表述模糊</div>
+                    <div class="t-sm muted">多处使用「参与」「协助」，无法判断你在项目中的实际职责边界。</div>
+                  </div>
+                </div>
+
+                <div class="locked-mask mt16" id="diagLocked">
+                  <div class="lm-content">
+                    <div class="diag-item">
+                      <div class="diag-ic warn">!</div>
+                      <div>
+                        <div class="t-sm strong">逐段改写建议（共 6 处）</div>
+                        <div class="t-sm muted">第 2 段「负责中后台系统前端开发」建议改为职责 + 动作 + 结果的 STAR 结构。</div>
+                      </div>
+                    </div>
+                    <div class="diag-item">
+                      <div class="diag-ic bad">×</div>
+                      <div>
+                        <div class="t-sm strong">与目标岗位的 3 项能力缺口</div>
+                        <div class="t-sm muted">JD 要求「跨端经验」「工程化体系搭建」「团队协同」，简历中均无对应证据。</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lm-overlay">
+                    <span style="font-size:22px">🔒</span>
+                    <div class="t-sm strong">完整版诊断为会员权益</div>
+                    <div class="t-xs muted">含逐段改写建议与能力缺口分析</div>
+                    <button class="btn btn-sm btn-primary mt8" onclick="go('membership')">升级查看完整诊断</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 面试配置 ============ -->
+    <section class="page" id="page-setup">
+      <div class="page-inner narrow">
+
+        <div class="card">
+          <div class="card-body" style="padding:14px 18px">
+            <div class="row" style="gap:0">
+              <div class="row" style="gap:8px;flex:1"><span class="step-no on">1</span><span class="t-sm strong">选择简历</span></div>
+              <div class="step-line on"></div>
+              <div class="row" style="gap:8px;flex:1"><span class="step-no on">2</span><span class="t-sm strong">选择岗位</span></div>
+              <div class="step-line on"></div>
+              <div class="row" style="gap:8px;flex:1"><span class="step-no on">3</span><span class="t-sm strong">配置面试官</span></div>
+              <div class="step-line"></div>
+              <div class="row" style="gap:8px;flex:1"><span class="step-no">4</span><span class="t-sm" style="color:var(--ink-400)">开始面试</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>① 选择本场使用的简历</h3></div>
+          <div class="card-body grid g3">
+            <div class="opt-card active" onclick="pickOne(this, 'resume')">
+              <div class="oc-title">李明-前端工程师-3年.pdf</div>
+              <div class="oc-desc">2026-08-30 上传<br>已解析出 5 个考察点</div>
+              <div class="oc-check">✓</div>
+            </div>
+            <div class="opt-card disabled" id="resumeSlot">
+              <div class="oc-title">空位</div>
+              <div class="oc-desc">上传第二份简历后可在此选择</div>
+              <div class="oc-lock">🔒</div>
+            </div>
+            <div class="opt-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:78px" onclick="openResumeUpload()">
+              <span class="t-sm muted">＋ 上传新简历</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>② 选择目标岗位</h3><div class="right"><button class="btn btn-sm" onclick="openNewJobModal()">＋ 新建岗位 JD</button></div></div>
+          <div class="card-body grid g2" id="setupJobOpts"></div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>③ 配置 AI 面试官</h3><span class="sub">人设与难度将注入 System Prompt，影响提问语气与专业深度</span></div>
+          <div class="card-body">
+            <div class="t-sm strong mb8">面试官人设</div>
+            <div class="grid g4">
+              <div class="opt-card" onclick="pickOne(this, 'persona')">
+                <div class="oc-title">温和引导型</div><div class="oc-desc">语气亲和，会给提示，适合初次练习</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card active" onclick="pickOne(this, 'persona')">
+                <div class="oc-title">技术专家型</div><div class="oc-desc">直击技术细节，追问深度大</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card disabled" data-membership="persona">
+                <div class="oc-title">压力型</div><div class="oc-desc">节奏快、质疑多，模拟高压场景</div><div class="oc-lock">🔒 会员</div>
+              </div>
+              <div class="opt-card disabled" data-membership="persona">
+                <div class="oc-title">HR 风格型</div><div class="oc-desc">侧重软素质、动机与文化匹配</div><div class="oc-lock">🔒 会员</div>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+            <div class="t-sm strong mb8">难度等级</div>
+            <div class="grid g3">
+              <div class="opt-card" onclick="pickOne(this, 'level')">
+                <div class="oc-title">初级</div><div class="oc-desc">校园 / 实习，考察基础是否扎实</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card active" onclick="pickOne(this, 'level')">
+                <div class="oc-title">中级</div><div class="oc-desc">1–3 年，考察独立负责能力</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card" onclick="pickOne(this, 'level')">
+                <div class="oc-title">高级</div><div class="oc-desc">3 年以上，考察架构与判断力</div><div class="oc-check">✓</div>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+            <div class="t-sm strong mb8">播报音色</div>
+            <div class="grid g4">
+              <div class="opt-card active" onclick="pickOne(this, 'voice')">
+                <div class="oc-title">男声 · 沉稳</div><div class="oc-desc">标准普通话，语速适中</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card" onclick="pickOne(this, 'voice')">
+                <div class="oc-title">女声 · 清晰</div><div class="oc-desc">标准普通话，亲和度高</div><div class="oc-check">✓</div>
+              </div>
+              <div class="opt-card disabled" data-membership="voice">
+                <div class="oc-title">男声 · 年轻</div><div class="oc-desc">偏口语化，更贴近真实面试官</div><div class="oc-lock">🔒 会员</div>
+              </div>
+              <div class="opt-card disabled" data-membership="voice">
+                <div class="oc-title">女声 · 干练</div><div class="oc-desc">语速偏快，适合压力面试</div><div class="oc-lock">🔒 会员</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>④ 设备检测与额度校验</h3></div>
+          <div class="card-body">
+            <div class="grid g2">
+              <div class="mic-test">
+                <div class="row-between"><span class="t-sm strong">麦克风检测</span><span class="badge badge-ok badge-dot">设备正常</span></div>
+                <div class="mic-wave mt12" style="height:34px">
+                  <i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i>
+                  <i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.05s"></i>
+                  <i style="animation-delay:.25s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.12s"></i>
+                  <i style="animation-delay:.22s"></i><i style="animation-delay:.08s"></i><i style="animation-delay:.3s"></i>
+                </div>
+                <div class="t-xs muted mt8">已检测到「Realtek 麦克风」，收音质量良好，回声消除已开启</div>
+              </div>
+              <div class="mic-test">
+                <div class="row-between"><span class="t-sm strong">额度校验</span><span class="badge badge-warn" id="quotaBadge">剩余 1 次</span></div>
+                <div class="mt12" style="font-size:26px;font-weight:650" id="quotaBig">1 <small style="font-size:13px;color:var(--ink-400);font-weight:500">/ 3 次免费额度</small></div>
+                <div class="bar warn mt8"><i id="quotaBar2" style="width:33%"></i></div>
+                <div class="t-xs muted mt8" id="quotaHint">本次将消耗 1 次额度。会员不限次，<a href="javascript:go('membership')">查看套餐</a></div>
+              </div>
+            </div>
+
+            <div class="notice mt16">
+              <span class="ic">ⓘ</span>
+              <div>本场将按 <b>P1 开场 → P2 简历深挖 → P3 专业能力 → P4 行为面试 → P5 反向提问</b> 五个阶段进行，预计 10–12 题、15–25 分钟。单场超过 30 分钟将自动收尾并生成报告。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:flex-end;gap:12px;padding:16px 0 24px">
+          <button class="btn btn-lg">保存为草稿</button>
+          <button class="btn btn-lg btn-primary" onclick="startInterview()">开始面试（消耗 1 次额度）</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 4. 面试进行中 ============ -->
+    <section class="page" id="page-interview" style="padding:0;overflow:hidden">
+      <div class="iv-layout" style="height:100%">
+
+        <aside class="iv-side">
+          <div class="iv-side-head">
+            <div class="row-between">
+              <span class="t-sm strong">前端工程师 · 字节跳动</span>
+              <span class="badge badge-brand">技术专家型</span>
+            </div>
+            <div class="t-xs dim mt8">面试计划已生成 · 预计 11 题</div>
+          </div>
+          <div class="iv-side-scroll">
+            <div class="t-xs dim mb12" style="letter-spacing:.5px;font-weight:600">面试阶段</div>
+
+            <div class="stage-item" data-stage="P1"><div class="stage-dot">1</div><div><div class="stage-name">P1 开场与自我介绍</div><div class="stage-meta">待开始 · 1 题</div></div></div>
+            <div class="stage-item" data-stage="P2"><div class="stage-dot">2</div><div><div class="stage-name">P2 简历深挖</div><div class="stage-meta">待开始 · 3 题</div></div></div>
+            <div class="stage-item" data-stage="P3"><div class="stage-dot">3</div><div><div class="stage-name">P3 专业能力</div><div class="stage-meta">待开始 · 4 题</div></div></div>
+            <div class="stage-item" data-stage="P4"><div class="stage-dot">4</div><div><div class="stage-name">P4 行为面试</div><div class="stage-meta">待开始 · 2 题</div></div></div>
+            <div class="stage-item" data-stage="P5"><div class="stage-dot">5</div><div><div class="stage-name">P5 反向提问</div><div class="stage-meta">待开始 · 1 轮</div></div></div>
+
+            <div class="sep"></div>
+            <div class="row-between mb8">
+              <span class="t-xs dim" style="letter-spacing:.5px;font-weight:600">本场考察点</span>
+              <span class="t-xs dim" id="kpCovered">0 / 9 已覆盖</span>
+            </div>
+            <div class="kp-item"><span class="kp-ic">○</span>自我介绍的结构与重点</div>
+            <div class="kp-item"><span class="kp-ic">○</span>可视化搭建平台的技术选型</div>
+            <div class="kp-item"><span class="kp-ic">○</span>组件库重构的个人贡献</div>
+            <div class="kp-item"><span class="kp-ic">○</span>性能优化专项的量化结果</div>
+            <div class="kp-item"><span class="kp-ic">○</span>React 渲染机制与调优手段</div>
+            <div class="kp-item"><span class="kp-ic">○</span>TypeScript 工程化落地</div>
+            <div class="kp-item"><span class="kp-ic">○</span>前端工程化与构建优化</div>
+            <div class="kp-item"><span class="kp-ic">○</span>跨端方案选型判断</div>
+            <div class="kp-item"><span class="kp-ic">○</span>团队协作与冲突处理</div>
+
+            <div class="notice mt16" style="font-size:12px;flex-direction:column;gap:6px">
+              <div><b>提示</b></div>
+              <div>追问最多 3 层。回答里带具体数据和个人动作，能显著降低被追问的概率。</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="iv-main">
+          <div class="iv-topbar">
+            <span class="iv-timer"><span class="rec" id="ivRecDot"></span><span id="ivTimer">00:00</span></span>
+            <span class="t-sm muted" id="ivAnsweredLabel">已答 6 题 · 平均作答 68 秒</span>
+            <div class="topbar-right">
+              <span class="badge" id="ivNetBadge">网络良好</span>
+              <span class="badge" id="ivVoiceBadge">语音检测中</span>
+              <button class="btn btn-sm" id="ivTtsBtn" onclick="toggleTTS()">播报开</button>
+              <button class="btn btn-sm" id="ivRecoverBtn" style="display:none" onclick="recoverVoice()">恢复语音</button>
+              <button class="btn btn-sm" onclick="enterTextMode(true)">改用文字作答</button>
+              <button class="btn btn-sm btn-danger" id="ivEndBtn" onclick="openEndModal()">结束面试</button>
+            </div>
+          </div>
+
+          <div class="iv-notice" id="ivPermNotice" style="display:none">
+            <span class="ic">🎙</span>
+            <span>需要麦克风权限才能开口作答。建议戴耳机，避免面试官的声音被误识别成你的回答。</span>
+            <span style="flex:1"></span>
+            <button class="btn btn-sm btn-primary" onclick="requestMic()">开启麦克风</button>
+            <button class="btn btn-sm" onclick="enterTextMode(true)">改用文字作答</button>
+          </div>
+
+          <div class="iv-chat" id="ivChat">
+            <div class="iv-chat-inner">
+
+              <div class="msg me" id="ivLiveAnswer" style="display:none">
+                <div class="msg-avatar me">我</div>
+                <div class="msg-body">
+                  <div class="msg-name">你 · <span id="ivAnswerTime">00:00</span></div>
+                  <div class="bubble"><span id="ivAnswerText"></span><span class="interim" id="ivInterimText"></span><span class="cursor" id="ivCursor" style="background:var(--on-brand)"></span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="iv-footer">
+            <div class="iv-footer-inner">
+              <div class="state-line">
+                <span class="state-dot" id="ivStateDot"></span>
+                <span class="thinking-spin" id="ivThinkSpin" style="display:none"></span>
+                <span id="ivStateText">面试官正在提问…</span>
+              </div>
+
+              <div class="row" style="gap:18px">
+                <div class="mic-wrap">
+                  <button class="mic-btn" id="ivMicBtn" onclick="toggleMic()">🎙</button>
+                  <span class="mic-cap" id="ivMicCap">准备中</span>
+                </div>
+                <div class="live-wave" id="ivWave" style="width:120px;justify-content:center"></div>
+              </div>
+
+              <div class="iv-live-metrics">
+                <span>本次已说 <b id="ivSpoken">0.0</b> 秒</span>
+                <span>语速 <b id="ivSpeed">0</b> 字/分</span>
+                <span>填充词 <b id="ivFiller">0</b> 次</span>
+                <span>停顿 <b id="ivPause">0</b> 次</span>
+              </div>
+
+              <div class="iv-hint" id="ivHint">说完后点「确认回答完毕」进入下一题 · 单次最长 3 分钟 · 按 <kbd>空格</kbd> 可打断面试官</div>
+
+              <div class="iv-warn-banner" id="ivWarn30" style="display:none">⏰ 距离单场 30 分钟上限还有 1 分钟，将自动收尾，请尽快结束当前作答</div>
+
+              <div id="ivReadDone" style="display:none">
+                <button class="btn btn-sm btn-primary" onclick="markQuestionRead()">我读完了，开始作答</button>
+              </div>
+
+              <div class="iv-textmode" id="ivTextMode" style="display:none">
+                <textarea id="ivTextInput" rows="2" placeholder="用文字作答…（Ctrl + Enter 提交）"></textarea>
+                <button class="btn btn-sm btn-primary" onclick="submitAnswer()">确认回答完毕</button>
+              </div>
+
+              <div class="row" style="gap:10px">
+                <button class="btn btn-sm btn-primary" id="ivSubmitBtn" style="display:none" onclick="submitAnswer()">确认回答完毕</button>
+                <button class="btn btn-sm" id="ivSkipBtn" onclick="openSkipModal()">跳过本题</button>
+                <button class="btn btn-sm" id="ivRetakeBtn" onclick="retakeAnswer()">重说一次</button>
+                <button class="btn btn-sm btn-primary" id="ivDemoBtn" onclick="startDemoAnswer()">模拟作答演示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="iv-ended" id="ivEndedMask" style="display:none">
+            <div class="iv-ended-card">
+              <div class="iv-ended-ic">✓</div>
+              <h3>本场面试已结束</h3>
+              <p class="t-sm muted" id="ivEndedMeta">已停止录音与播报</p>
+              <div class="row" style="gap:10px;justify-content:center;margin-top:18px">
+                <button class="btn btn-primary" onclick="go('report')">查看评估报告</button>
+                <button class="btn" onclick="go('setup')">再练一场</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="iv-ended" id="ivIdleMask" style="display:none">
+            <div class="iv-ended-card">
+              <div class="iv-ended-ic">◉</div>
+              <h3>面试尚未开始</h3>
+              <p class="t-sm muted">本场面试需在「发起面试」页点击「开始面试」才会启动。</p>
+              <div class="row" style="gap:10px;justify-content:center;margin-top:18px">
+                <button class="btn btn-primary" onclick="go('setup')">去发起面试</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 5. 评估报告 ============ -->
+    <section class="page" id="page-report">
+      <div class="page-inner">
+
+        <div class="card">
+          <div class="card-body" style="padding:20px 22px">
+            <div class="score-hero">
+              <div class="score-ring-wrap">
+                <svg id="reportRing" viewBox="0 0 132 132" style="width:132px;height:132px"></svg>
+                <div class="score-ring-label">
+                  <div class="v">73</div>
+                  <div class="l">等级 B</div>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="row" style="gap:10px">
+                  <h3 style="font-size:18px">前端工程师 · 字节跳动</h3>
+                  <span class="badge badge-brand">技术专家型 · 中级</span>
+                  <span class="badge">2026-08-31 21:14</span>
+                </div>
+                <p class="muted mt8" style="font-size:13.5px;line-height:1.75">
+                  技术判断力扎实，专业问题基本答到点上；主要失分在表达层面——填充词密集、长停顿较多，
+                  削弱了内容的说服力。项目经历第二次被追问后补充了具体机制，说明准备得不够充分但临场能扛住。
+                </p>
+                <div class="row wrap mt12" style="gap:16px">
+                  <span class="t-sm muted">用时 <b class="strong mono">18:42</b></span>
+                  <span class="t-sm muted">题量 <b class="strong mono">11 题</b></span>
+                  <span class="t-sm muted">追问 <b class="strong mono">4 次</b></span>
+                  <span class="t-sm muted">较上场 <b style="color:var(--danger-600)" class="mono">+5 分</b></span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;flex:0 0 auto">
+                <button class="btn btn-primary" onclick="toast('已加入导出队列，完成后可下载 PDF')">导出 PDF</button>
+                <button class="btn" onclick="go('setup')">再来一场</button>
+                <button class="btn btn-ghost" onclick="toast('分享链接已生成，有效期 7 天')">生成分享链接</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div style="padding:0 18px">
+            <div class="tabs" id="reportTabs">
+              <div class="tab active" data-tab="r-overview">能力总览</div>
+              <div class="tab" data-tab="r-replay">逐题回放 <span class="badge">4</span></div>
+              <div class="tab" data-tab="r-example">AI 优化范例</div>
+              <div class="tab" data-tab="r-match">岗位匹配度</div>
+              <div class="tab" data-tab="r-todo">改进清单</div>
+            </div>
+          </div>
+
+          <!-- 总览 -->
+          <div class="tab-panel active card-body" id="r-overview">
+            <div class="grid g-side-l">
+              <div>
+                <svg id="reportRadar" class="chart" viewBox="0 0 320 300"></svg>
+                <div class="t-xs dim" style="text-align:center">六维能力雷达 · 虚线为同岗位用户基准线</div>
+              </div>
+              <div id="dimList"></div>
+            </div>
+          </div>
+
+          <!-- 逐题回放 -->
+          <div class="tab-panel card-body" id="r-replay">
+            <div class="notice mb16" style="font-size:12.5px">
+              <span class="ic">ⓘ</span>
+              <div>录音将在 <b>2026-11-29</b> 到期（保留 90 天），到期后自动清理音频，仅保留转写文本。</div>
+            </div>
+
+            <div class="qa-card">
+              <div class="qa-head">
+                <div class="row-between">
+                  <div class="row" style="gap:8px">
+                    <span class="badge badge-brand">P2 简历深挖</span>
+                    <span class="t-xs dim">第 3 题 · 追问 1/3</span>
+                  </div>
+                  <span class="badge badge-danger">得分 62</span>
+                </div>
+                <div class="qa-q mt8">「组件和后端模型强绑定」这一点能具体说一下吗？你们最终是怎么解决动态数据绑定的，能举个例子吗？</div>
+                <div class="t-xs dim mt8">考察点：可视化搭建平台的技术选型</div>
+              </div>
+              <div class="qa-body">
+                <div class="player">
+                  <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                  <div class="timeline">
+                    <div class="timeline-track"></div>
+                    <div class="timeline-fill" style="width:38%"></div>
+                    <div class="timeline-mark" style="left:34%" data-tip="00:23 长时间停顿 3.2s"></div>
+                    <div class="timeline-mark bad" style="left:61%" data-tip="00:41 口头禅密集「嗯…就是」×4"></div>
+                    <div class="timeline-mark good" style="left:82%" data-tip="00:55 高光：机制讲清楚了"></div>
+                  </div>
+                  <span class="timeline-time">00:25 / 01:07</span>
+                  <span class="t-xs dim">1.2x</span>
+                </div>
+
+                <div class="transcript">
+                  嗯<span class="dim">…（停顿 3.2s）</span>……就是我们每个组件会声明它需要的数据字段，
+                  然后在编辑器里把组件的字段和接口的返回字段做映射。比如一个表格组件，它需要 columns 和 dataSource，
+                  <mark>我们就让用户去配置这两个字段分别来自哪个接口</mark>。这个映射关系我们是存成一个 JSON Schema 的。
+                </div>
+
+                <div class="qa-review">
+                  <div class="qr-ic">?</div>
+                  <div><div class="qr-t">问的是什么</div>
+                  <div class="qr-c">想确认你对「强绑定」的理解是否停留在概念层，还是真的做过字段映射层的设计。</div></div>
+                </div>
+                <div class="qa-review">
+                  <div class="qr-ic">✓</div>
+                  <div><div class="qr-t">你答得如何</div>
+                  <div class="qr-c">后半段用表格组件举例，机制讲清楚了，这是加分项；但开头 3.2 秒的停顿和连续填充词让表达显得犹豫。</div></div>
+                </div>
+                <div class="qa-review">
+                  <div class="qr-ic">!</div>
+                  <div><div class="qr-t">扣分原因</div>
+                  <div class="qr-c">只讲了「怎么配」，没讲「为什么这样设计」。没提冲突字段如何处理、Schema 变更怎么兼容，深度不够。
+                    <div class="evidence">证据：<b>00:23</b> 停顿 3.2 秒；<b>00:41</b> 口头禅密集；全文未出现任何量化数字。</div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qa-card">
+              <div class="qa-head">
+                <div class="row-between">
+                  <div class="row" style="gap:8px">
+                    <span class="badge badge-brand">P3 专业能力</span>
+                    <span class="t-xs dim">第 7 题</span>
+                  </div>
+                  <span class="badge badge-ok">得分 84</span>
+                </div>
+                <div class="qa-q mt8">在 React 里，一个列表页滚动时明显卡顿，你会从哪几个方向去排查和优化？</div>
+                <div class="t-xs dim mt8">考察点：React 渲染机制与调优手段</div>
+              </div>
+              <div class="qa-body">
+                <div class="player">
+                  <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                  <div class="timeline">
+                    <div class="timeline-track"></div>
+                    <div class="timeline-fill" style="width:12%"></div>
+                    <div class="timeline-mark good" style="left:44%" data-tip="00:38 高光：先定位再优化"></div>
+                  </div>
+                  <span class="timeline-time">00:11 / 01:32</span>
+                  <span class="t-xs dim">1.2x</span>
+                </div>
+                <div class="transcript">
+                  我会先确认卡顿发生在哪个阶段。先看是渲染阶段的问题还是滚动事件本身的问题，
+                  <mark class="good">用 Performance 面板录一段，看长任务出现在哪</mark>，而不是一上来就加虚拟列表……
+                </div>
+                <div class="qa-review">
+                  <div class="qr-ic">✓</div>
+                  <div><div class="qr-t">你答得如何</div>
+                  <div class="qr-c">先定位再优化的思路很专业，还区分了长列表、重渲染、滚动监听三类成因，并给出了 memo、虚拟列表、节流的具体手段。这是本场最高分的一题。</div></div>
+                </div>
+                <div class="qa-review">
+                  <div class="qr-ic">!</div>
+                  <div><div class="qr-t">扣分原因</div>
+                  <div class="qr-c">未提到实际项目中的验证结果，停留在方法论层面。
+                    <div class="evidence">证据：全文无具体项目数据；<b>01:20</b> 后被截断，未展开「如何验证优化效果」。</div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="empty">
+              <div class="ic">🎧</div>
+              <p>其余 7 题回放已生成 <button class="btn btn-sm btn-primary" style="margin-left:6px" onclick="toast('演示原型：加载全部题目')">加载全部</button></p>
+            </div>
+          </div>
+
+          <!-- AI 优化范例 -->
+          <div class="tab-panel card-body" id="r-example">
+            <div class="notice mb16" style="font-size:12.5px">
+              <span class="ic">ⓘ</span>
+              <div>以下范例由 AI 基于你的原始回答改写，保留了你的真实经历，仅调整结构与表述。</div>
+            </div>
+
+            <div class="t-sm strong mb8">第 3 题 · 动态数据绑定机制</div>
+            <div class="compare">
+              <div class="compare-col before">
+                <div class="cc-head">你的回答</div>
+                <div class="cc-body">嗯……就是我们每个组件会声明它需要的数据字段，然后在编辑器里把组件的字段和接口的返回字段做映射。比如一个表格组件，它需要 columns 和 dataSource，我们就让用户去配置这两个字段分别来自哪个接口。这个映射关系我们是存成一个 JSON Schema 的。</div>
+              </div>
+              <div class="compare-col after">
+                <div class="cc-head">优化示范</div>
+                <div class="cc-body">我们每个组件都会声明一份数据契约，描述它需要哪些字段；编辑器负责把组件字段和接口返回字段做映射，最终以 JSON Schema 落库。以表格组件为例，它需要 columns 和 dataSource 两个字段，配置时会分别绑定到不同的接口。<b>这样设计的目的是解耦组件和后端模型</b>——后端字段调整时，只需要改映射配置，不用改组件代码。上线后业务侧的配置改动减少了约 70%。</div>
+              </div>
+            </div>
+            <div class="compare-note">
+              <b>改了什么：</b>① 删掉开头的填充词与犹豫停顿；② 补充「为什么这样设计」这一层，从「讲做法」升级到「讲判断」；③ 结尾补一个量化结果。<br>
+              <b>为什么：</b>面试官追问的目的是区分「你做过」和「你想过」。补上设计动机和数据，可信度会明显不同。
+            </div>
+
+            <div class="sep"></div>
+            <div class="t-sm strong mb8">第 1 题 · 自我介绍</div>
+            <div class="compare">
+              <div class="compare-col before">
+                <div class="cc-head">你的回答</div>
+                <div class="cc-body">面试官好，我叫李明，2023 年本科毕业后一直在做前端，主要技术栈是 React 和 TypeScript。最近两年我主要做的是中后台系统的开发，也负责过组件库的建设和性能优化的专项。我觉得和这个岗位比较相关的是我做过的可视化搭建平台，它服务了我们公司五条业务线。</div>
+              </div>
+              <div class="compare-col after">
+                <div class="cc-head">优化示范</div>
+                <div class="cc-body">面试官好，我是李明，3 年前端经验，技术栈以 React 和 TypeScript 为主。我用一句话概括自己：<b>擅长把重复的前端工作沉淀成工具和平台</b>。过去两年我做了两件有代表性的事：一是主导可视化搭建平台，覆盖公司 5 条业务线，业务需求平均交付周期从 3 天缩短到 4 小时；二是负责组件库重构，单测覆盖率从 20% 提升到 85%。这也是我投递贵司前端工程方向的原因。</div>
+              </div>
+            </div>
+            <div class="compare-note">
+              <b>改了什么：</b>① 用一句定位句替代流水账式罗列；② 两件事都补上量化结果；③ 结尾把经历和投递动机连起来。<br>
+              <b>为什么：</b>自我介绍只有 60–90 秒，面试官真正记得住的通常是一个标签加两个数字。
+            </div>
+          </div>
+
+          <!-- 岗位匹配度 -->
+          <div class="tab-panel card-body" id="r-match">
+            <div class="row-between mb16">
+              <div>
+                <div style="font-size:15px;font-weight:600">与目标岗位的综合匹配度</div>
+                <div class="t-sm muted">前端工程师 · 字节跳动 · 基于 JD 提取的 8 项技能要求</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:32px;font-weight:700;color:var(--brand-600)" class="mono">68%</div>
+                <div class="t-xs dim">5 项匹配 · 3 项待补强</div>
+              </div>
+            </div>
+            <div class="bar" style="height:8px"><i style="width:68%"></i></div>
+
+            <div class="grid g2 mt24">
+              <div class="match-col" style="border-color:var(--ok-200);background:var(--ok-50)">
+                <h4 style="color:var(--ok-600)">✓ 已匹配（5）</h4>
+                <div class="row wrap" style="gap:8px">
+                  <span class="chip chip-ok">React</span><span class="chip chip-ok">TypeScript</span>
+                  <span class="chip chip-ok">性能优化</span><span class="chip chip-ok">可视化</span>
+                  <span class="chip chip-ok">组件库建设</span>
+                </div>
+                <div class="t-sm muted mt12">面试中这 5 项均有具体作答支撑，其中「性能优化」答到了方法论层面。</div>
+              </div>
+              <div class="match-col" style="border-color:var(--danger-200);background:var(--danger-50)">
+                <h4 style="color:var(--danger-600)">△ 待补强（3）</h4>
+                <div class="row wrap" style="gap:8px">
+                  <span class="chip chip-danger">跨端经验</span><span class="chip chip-danger">工程化体系搭建</span>
+                  <span class="chip chip-danger">团队协作 / 冲突处理</span>
+                </div>
+                <div class="t-sm muted mt12">「跨端经验」简历中无对应内容，面试中被问到时未给出有效回答；建议补充一段相关实践或明确说明学习路径。</div>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+            <div class="t-sm strong mb12">JD 技能逐项对照</div>
+            <table class="table">
+              <thead><tr><th>JD 技能要求</th><th>简历命中</th><th>面试表现</th><th>结论</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">React</td><td>命中</td><td>84 分 · 答到渲染机制</td><td><span class="badge badge-ok">优势项</span></td></tr>
+                <tr><td class="strong">TypeScript</td><td>命中</td><td>未考察</td><td><span class="badge">待验证</span></td></tr>
+                <tr><td class="strong">工程化 / 构建优化</td><td>部分命中</td><td>未考察</td><td><span class="badge badge-warn">简历需强化</span></td></tr>
+                <tr><td class="strong">性能优化</td><td>命中</td><td>76 分 · 方法论完整</td><td><span class="badge badge-ok">优势项</span></td></tr>
+                <tr><td class="strong">跨端方案</td><td>未命中</td><td>62 分 · 无实践经验</td><td><span class="badge badge-danger">明显缺口</span></td></tr>
+                <tr><td class="strong">数据可视化</td><td>命中</td><td>72 分</td><td><span class="badge badge-ok">达标</span></td></tr>
+                <tr><td class="strong">Node.js</td><td>命中</td><td>未考察</td><td><span class="badge">待验证</span></td></tr>
+                <tr><td class="strong">团队协作</td><td>未命中</td><td>65 分 · 回答偏空泛</td><td><span class="badge badge-warn">需准备 STAR 案例</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 改进清单 -->
+          <div class="tab-panel card-body" id="r-todo">
+            <div class="notice mb16">
+              <span class="ic">ⓘ</span>
+              <div>按「提分效率 × 紧迫程度」排序，建议下次练习前完成前两条。</div>
+            </div>
+
+            <div class="todo-item">
+              <div class="todo-no">1</div>
+              <div>
+                <div class="ti-t">把三个核心项目都补上量化结果 <span class="badge badge-danger">最高优先级</span></div>
+                <div class="ti-c">本场 4 次追问全部源于「回答里没有数字」。请用「动作 + 指标 + 变化幅度」重写搭建平台、组件库重构、性能优化三段经历。<b>预期提分：8–12 分</b>（经历真实性 + 专业深度两个维度）。</div>
+              </div>
+            </div>
+            <div class="todo-item">
+              <div class="todo-no">2</div>
+              <div>
+                <div class="ti-t">专项训练：降低填充词与卡顿 <span class="badge badge-warn">高优先级</span></div>
+                <div class="ti-c">本场填充词 34 次（「嗯」「就是」「然后」），最长停顿 3.2 秒。建议对着计时器做 60 秒限时作答练习，把语速稳定在 220–260 字/分。<b>预期提分：6–9 分</b>（沟通表达维度）。</div>
+              </div>
+            </div>
+            <div class="todo-item">
+              <div class="todo-no">3</div>
+              <div>
+                <div class="ti-t">准备 2 个 STAR 行为案例 <span class="badge">中优先级</span></div>
+                <div class="ti-c">P4 行为面试的「团队协作」题回答偏空泛，缺少情境与具体行动。准备一个冲突处理、一个推动落地的完整案例，每例控制在 90 秒内。</div>
+              </div>
+            </div>
+            <div class="todo-item">
+              <div class="todo-no">4</div>
+              <div>
+                <div class="ti-t">补强「跨端方案」这块明显缺口</div>
+                <div class="ti-c">JD 明确要求，但简历和面试中均无证据。短期至少准备一段「技术选型的思考」，说明在什么场景下会选 React Native / Flutter / 小程序，以及判断依据。</div>
+              </div>
+            </div>
+            <div class="todo-item">
+              <div class="todo-no">5</div>
+              <div>
+                <div class="ti-t">准备 3 个反向提问</div>
+                <div class="ti-c">本场 P5 只问了「团队规模多大」，思考层次偏浅。建议准备关于「团队当前最大的技术挑战」「这个岗位半年的成功标准」「技术选型决策机制」三个问题。</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. 成长档案 ============ -->
+    <section class="page" id="page-growth">
+      <div class="page-inner">
+
+        <div class="grid g4">
+          <div class="card stat">
+            <div class="label">累计场次</div>
+            <div class="value">8</div>
+            <div class="delta up">较上月 +3</div>
+          </div>
+          <div class="card stat">
+            <div class="label">平均得分</div>
+            <div class="value">68.4<small> 分</small></div>
+            <div class="delta up">较首场 +5.2</div>
+          </div>
+          <div class="card stat">
+            <div class="label">累计时长</div>
+            <div class="value">2h 14m</div>
+            <div class="delta muted">平均 16.8 分钟/场</div>
+          </div>
+          <div class="card stat">
+            <div class="label">提升最快维度</div>
+            <div class="value" style="font-size:19px;padding-top:5px">专业深度</div>
+            <div class="delta up">62 → 78（+16）</div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head">
+            <h3>六维能力趋势</h3>
+            <div class="right">
+              <div class="seg" id="trendSeg">
+                <button class="active" data-range="8">近 8 场</button>
+                <button data-range="5">近 5 场</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="legend mb12" id="trendLegend"></div>
+            <svg id="trendChart" class="chart" viewBox="0 0 900 320"></svg>
+            <div class="notice warn mt16" id="trendNotice" style="font-size:12.5px">
+              <span class="ic">ⓘ</span>
+              <div>免费版仅可查看近 5 场趋势点，<a href="javascript:go('membership')">升级会员</a> 可查看全量历史与场次对比。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g-side-l mt16">
+          <div class="card">
+            <div class="card-head"><h3>练习频率</h3><span class="sub">近 12 周</span></div>
+            <div class="card-body">
+              <div class="calendar" id="calendar"></div>
+              <div class="row-between mt12">
+                <span class="t-xs dim">少</span>
+                <div class="row" style="gap:4px">
+                  <span class="cal-cell" style="width:14px;height:14px"></span>
+                  <span class="cal-cell l1" style="width:14px;height:14px"></span>
+                  <span class="cal-cell l2" style="width:14px;height:14px"></span>
+                  <span class="cal-cell l3" style="width:14px;height:14px"></span>
+                </div>
+                <span class="t-xs dim">多</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>历史场次</h3><div class="right"><button class="btn btn-sm" onclick="toast('演示原型：选择两场进行对比')">场次对比</button></div></div>
+            <div class="card-body" style="padding:0">
+              <table class="table">
+                <thead><tr><th>日期</th><th>目标岗位</th><th>人设</th><th>题量</th><th>时长</th><th>总分</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">08-31</td><td>前端工程师 · 字节</td><td>技术专家型</td><td class="mono">11</td><td class="mono">18:42</td><td class="mono strong">73</td><td><button class="btn btn-sm btn-ghost" onclick="go('report')">查看</button></td></tr>
+                  <tr><td class="mono">08-28</td><td>前端开发 · 腾讯</td><td>压力型</td><td class="mono">10</td><td class="mono">16:08</td><td class="mono strong">68</td><td><button class="btn btn-sm btn-ghost" onclick="go('report')">查看</button></td></tr>
+                  <tr><td class="mono">08-25</td><td>前端工程师 · 字节</td><td>温和引导型</td><td class="mono">12</td><td class="mono">19:55</td><td class="mono strong">70</td><td><button class="btn btn-sm btn-ghost" onclick="go('report')">查看</button></td></tr>
+                  <tr><td class="mono">08-21</td><td>前端工程师 · 阿里</td><td>HR 风格型</td><td class="mono">9</td><td class="mono">15:20</td><td class="mono strong">65</td><td><button class="btn btn-sm btn-ghost" onclick="go('report')">查看</button></td></tr>
+                  <tr><td class="mono">08-17</td><td>前端工程师 · 字节</td><td>技术专家型</td><td class="mono">11</td><td class="mono">17:33</td><td class="mono strong">67</td><td><button class="btn btn-sm btn-ghost" onclick="go('report')">查看</button></td></tr>
+                  <tr id="historyLockedRow" style="opacity:.45">
+                    <td class="mono">08-12</td><td>前端工程师 · 字节</td><td>温和引导型</td><td class="mono">10</td><td class="mono">16:01</td><td class="mono strong">64</td>
+                    <td><span class="badge">会员可见</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 7. 内容中心 ============ -->
+    <section class="page" id="page-content">
+      <div class="page-inner">
+
+        <div class="notice mb16">
+          <span class="ic">◈</span>
+          <div><b>根据你的薄弱维度推荐</b>：沟通表达（58）与经历真实性（72）连续偏低，已为你优先推荐「STAR 结构化表达」与「项目量化表达」相关内容。</div>
+        </div>
+
+        <div class="card">
+          <div style="padding:0 18px">
+            <div class="tabs" id="contentTabs">
+              <div class="tab active" data-tab="c-bank">岗位题库</div>
+              <div class="tab" data-tab="c-exp">面经</div>
+              <div class="tab" data-tab="c-skill">面试技巧</div>
+            </div>
+          </div>
+
+          <div class="tab-panel active card-body" id="c-bank">
+            <div class="row wrap mb16" style="gap:10px">
+              <select class="input" style="width:140px;height:32px"><option>前端工程师</option><option>后端工程师</option><option>产品经理</option></select>
+              <select class="input" style="width:110px;height:32px"><option>全部难度</option><option>初级</option><option>中级</option><option>高级</option></select>
+              <select class="input" style="width:110px;height:32px"><option>全部题型</option><option>技术题</option><option>项目题</option><option>行为题</option></select>
+              <div style="flex:1"></div>
+              <input class="input" style="width:200px;height:32px" placeholder="搜索题目关键词">
+            </div>
+
+            <table class="table">
+              <thead><tr><th>题目</th><th>题型</th><th>难度</th><th>出现频次</th><th>关联技能</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>React 列表页滚动卡顿，你会如何排查和优化？</td><td><span class="chip">技术题</span></td><td><span class="badge badge-warn">中级</span></td><td class="mono">高</td><td>React / 性能</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+                <tr><td>说说你对虚拟 DOM 的理解，它一定比原生操作快吗？</td><td><span class="chip">技术题</span></td><td><span class="badge badge-warn">中级</span></td><td class="mono">高</td><td>React</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+                <tr><td>TypeScript 的泛型在实际项目中怎么落地？</td><td><span class="chip">技术题</span></td><td><span class="badge badge-danger">高级</span></td><td class="mono">中</td><td>TypeScript</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+                <tr><td>讲一个你主导的技术重构，遇到的最大阻力是什么？</td><td><span class="chip">项目题</span></td><td><span class="badge badge-warn">中级</span></td><td class="mono">高</td><td>工程化 / 协作</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+                <tr><td>你和同事在技术方案上有分歧时怎么处理？</td><td><span class="chip">行为题</span></td><td><span class="badge">初级</span></td><td class="mono">高</td><td>协作</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+                <tr><td>webpack 构建速度慢，你会从哪些方向优化？</td><td><span class="chip">技术题</span></td><td><span class="badge badge-danger">高级</span></td><td class="mono">中</td><td>工程化</td><td><button class="btn btn-sm">加入练习</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-panel card-body" id="c-exp">
+            <div class="grid g3">
+              <div class="card" style="margin:0"><div class="card-body">
+                <div class="badge badge-brand">字节跳动</div>
+                <div class="t-sm strong mt8">字节前端三面复盘：被追问到怀疑人生</div>
+                <div class="t-xs muted mt8">三面全程围绕一个项目深挖，从技术选型追到数据指标，再到失败复盘。经验是：每个数字都要经得起三层追问。</div>
+                <div class="t-xs dim mt12">2.3 万阅读 · 2026-08-20</div>
+              </div></div>
+              <div class="card" style="margin:0"><div class="card-body">
+                <div class="badge badge-brand">腾讯</div>
+                <div class="t-sm strong mt8">腾讯前端一面：算法 + 工程化各占一半</div>
+                <div class="t-xs muted mt8">手写了防抖节流和 Promise.all，随后聊了 CI/CD 与灰度发布。重点准备工程化体系的完整链路。</div>
+                <div class="t-xs dim mt12">1.8 万阅读 · 2026-08-14</div>
+              </div></div>
+              <div class="card" style="margin:0"><div class="card-body">
+                <div class="badge badge-brand">阿里巴巴</div>
+                <div class="t-sm strong mt8">阿里前端：行为面占了整整 25 分钟</div>
+                <div class="t-xs muted mt8">几乎没问技术细节，全程追问「为什么」。建议提前准备 5 个 STAR 案例并反复打磨。</div>
+                <div class="t-xs dim mt12">1.1 万阅读 · 2026-08-09</div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tab-panel card-body" id="c-skill">
+            <div class="grid g2">
+              <div class="card" style="margin:0">
+                <div class="card-head"><h3>STAR 法则：让经历有说服力</h3><span class="badge badge-ok">推荐</span></div>
+                <div class="card-body">
+                  <div class="parse-block"><div class="pb-head"><span class="pb-title">S 情境</span></div><div class="pb-body">用一句话交代背景，不要超过 15 秒。</div></div>
+                  <div class="parse-block"><div class="pb-head"><span class="pb-title">T 任务</span></div><div class="pb-body">明确你要解决的具体问题，以及为什么是你。</div></div>
+                  <div class="parse-block"><div class="pb-head"><span class="pb-title">A 行动</span></div><div class="pb-body">讲你个人做了什么，避免「我们」三个字带过一切。</div></div>
+                  <div class="parse-block"><div class="pb-head"><span class="pb-title">R 结果</span></div><div class="pb-body">必须有数字。没有数字的经历，在面试官眼里约等于没做过。</div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div class="card" style="margin:0">
+                  <div class="card-head"><h3>常见题型拆解</h3></div>
+                  <div class="card-body" style="padding-top:6px">
+                    <div class="list-item"><div class="li-main"><div class="li-title">自我介绍：60 秒版本怎么讲</div><div class="li-sub">一个标签 + 两个数字 + 一个动机</div></div><span class="t-xs dim">8 min</span></div>
+                    <div class="list-item"><div class="li-main"><div class="li-title">项目深挖：如何应对三层追问</div><div class="li-sub">预判追问点，提前准备数据</div></div><span class="t-xs dim">12 min</span></div>
+                    <div class="list-item"><div class="li-main"><div class="li-title">反向提问：问什么显得有思考</div><div class="li-sub">避开薪资与加班，问挑战与标准</div></div><span class="t-xs dim">6 min</span></div>
+                  </div>
+                </div>
+                <div class="card" style="margin:0">
+                  <div class="card-head"><h3>避坑指南</h3></div>
+                  <div class="card-body" style="padding-top:6px">
+                    <div class="diag-item"><div class="diag-ic bad">×</div><div><div class="t-sm strong">说「我们做了…」却讲不清自己做了什么</div><div class="t-sm muted">追问一来就露馅。把「我们」换成「我负责…」。</div></div></div>
+                    <div class="diag-item"><div class="diag-ic bad">×</div><div><div class="t-sm strong">用概念回答概念</div><div class="t-sm muted">被问虚拟 DOM 就背定义，不如讲一次具体调优经历。</div></div></div>
+                    <div class="diag-item"><div class="diag-ic warn">!</div><div><div class="t-sm strong">把失败经历说得像成功经历</div><div class="t-sm muted">面试官要的是复盘能力，不是完美履历。</div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 8. 会员中心 ============ -->
+    <section class="page" id="page-membership">
+      <div class="page-inner">
+
+        <div class="card">
+          <div class="card-body">
+            <div class="row-between">
+              <div>
+                <div class="t-xs dim">当前状态</div>
+                <div style="font-size:17px;font-weight:650;margin-top:2px">免费版 · 剩余 1 次面试额度</div>
+                <div class="t-sm muted mt8">累计已使用 2 次免费额度 · 注册于 2026-08-10</div>
+              </div>
+              <div class="row" style="gap:20px">
+                <div style="text-align:right"><div class="t-xs dim">本月已用</div><div style="font-size:20px;font-weight:650" class="mono">2 / 3</div></div>
+                <div style="text-align:right"><div class="t-xs dim">简历份数</div><div style="font-size:20px;font-weight:650" class="mono">1 / 2</div></div>
+                <button class="btn btn-primary btn-lg" onclick="toast('演示原型：此处唤起支付')">升级会员</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3 mt16">
+          <div class="plan-card" onclick="pickPlan(this)">
+            <div class="pc-name">月卡</div>
+            <div class="pc-price">¥39<small> / 月</small></div>
+            <div class="pc-origin">原价 ¥59</div>
+            <div class="pc-list">
+              <li><span class="k">✓</span>不限次模拟面试</li>
+              <li><span class="k">✓</span>不限份简历与完整诊断</li>
+              <li><span class="k">✓</span>全部 4 种面试官人设与音色</li>
+              <li><span class="k">✓</span>全量成长档案与趋势</li>
+              <li><span class="k">✓</span>PDF 报告导出</li>
+            </div>
+            <button class="btn btn-block mt16">选择月卡</button>
+          </div>
+
+          <div class="plan-card featured" onclick="pickPlan(this)">
+            <div class="pc-tag">最划算 · 省 34%</div>
+            <div class="pc-name">年卡</div>
+            <div class="pc-price">¥299<small> / 年</small></div>
+            <div class="pc-origin">原价 ¥468</div>
+            <div class="pc-list">
+              <li><span class="k">✓</span>月卡全部权益</li>
+              <li><span class="k">✓</span>折合每月仅 ¥24.9</li>
+              <li><span class="k">✓</span>优先体验新功能</li>
+              <li><span class="k">✓</span>专属客服答疑</li>
+              <li><span class="k">✓</span>可开具发票</li>
+            </div>
+            <button class="btn btn-primary btn-block mt16">选择年卡</button>
+          </div>
+
+          <div class="plan-card" onclick="pickPlan(this)">
+            <div class="pc-name">季卡</div>
+            <div class="pc-price">¥99<small> / 季</small></div>
+            <div class="pc-origin">原价 ¥177</div>
+            <div class="pc-list">
+              <li><span class="k">✓</span>不限次模拟面试</li>
+              <li><span class="k">✓</span>不限份简历与完整诊断</li>
+              <li><span class="k">✓</span>全部人设与音色</li>
+              <li><span class="k">✓</span>全量成长档案</li>
+              <li><span class="k">✓</span>PDF 报告导出</li>
+            </div>
+            <button class="btn btn-block mt16">选择季卡</button>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>权益对比</h3></div>
+          <div class="card-body" style="padding:0">
+            <table class="table">
+              <thead><tr><th>权益项</th><th>免费用户</th><th>会员</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">完整面试次数</td><td>3 次（注册赠送）</td><td style="color:var(--ok-600)">不限</td></tr>
+                <tr><td class="strong">简历份数</td><td>2 份</td><td style="color:var(--ok-600)">不限</td></tr>
+                <tr><td class="strong">简历诊断</td><td>简版（Top 3 问题）</td><td style="color:var(--ok-600)">完整版（逐段改写 + 缺口分析）</td></tr>
+                <tr><td class="strong">面试官人设</td><td>2 种</td><td style="color:var(--ok-600)">全部 4 种</td></tr>
+                <tr><td class="strong">播报音色</td><td>2 款</td><td style="color:var(--ok-600)">全部 4 款</td></tr>
+                <tr><td class="strong">成长档案</td><td>近 5 场</td><td style="color:var(--ok-600)">全量 + 场次对比</td></tr>
+                <tr><td class="strong">报告导出 PDF</td><td><span class="badge badge-danger">✗</span></td><td><span class="badge badge-ok">✓</span></td></tr>
+                <tr><td class="strong">逐题录音回放</td><td><span class="badge badge-ok">✓</span></td><td><span class="badge badge-ok">✓</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>订单记录</h3></div>
+          <div class="card-body" style="padding:0">
+            <table class="table">
+              <thead><tr><th>订单号</th><th>商品</th><th>金额</th><th>支付方式</th><th>下单时间</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">IN20260815001</td><td>体验包 · 3 次面试</td><td class="mono">¥0</td><td>—</td><td class="mono">2026-08-10 14:22</td><td><span class="badge badge-ok">已完成</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 9. 设置与隐私 ============ -->
+    <section class="page" id="page-settings">
+      <div class="page-inner narrow">
+
+        <div class="card">
+          <div class="card-head"><h3>账号信息</h3></div>
+          <div class="card-body">
+            <div class="row-between" style="padding:8px 0">
+              <div><div class="t-sm strong">手机号</div><div class="t-xs muted">用于登录与重要通知</div></div>
+              <div class="row"><span class="t-sm mono">138****6721</span><button class="btn btn-sm">更换</button></div>
+            </div>
+            <div class="sep"></div>
+            <div class="row-between" style="padding:8px 0">
+              <div><div class="t-sm strong">昵称</div><div class="t-xs muted">显示在报告与分享链接中</div></div>
+              <div class="row"><span class="t-sm">李明</span><button class="btn btn-sm">修改</button></div>
+            </div>
+            <div class="sep"></div>
+            <div class="row-between" style="padding:8px 0">
+              <div><div class="t-sm strong">目标岗位</div><div class="t-xs muted">影响题目生成与匹配度分析</div></div>
+              <div class="row"><span class="t-sm">前端工程师 · 字节跳动</span><button class="btn btn-sm">修改</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>授权管理</h3><span class="sub">可随时撤回，撤回后立即生效</span></div>
+          <div class="card-body">
+            <div class="auth-item">
+              <div style="flex:1">
+                <div class="t-sm strong">录音授权 <span class="badge badge-ok">已授权</span></div>
+                <div class="t-xs muted mt8">用于语音转写与表达分析。音频保留 90 天后自动清理。</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="toast('已撤回录音授权，后续面试将降级为文字模式')">撤回</button>
+            </div>
+            <div class="auth-item">
+              <div style="flex:1">
+                <div class="t-sm strong">简历处理授权 <span class="badge badge-ok">已授权</span></div>
+                <div class="t-xs muted mt8">用于解析结构化信息与生成针对性问题。简历原文长期保存，可随时删除。</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="toast('撤回后将无法发起简历驱动的面试')">撤回</button>
+            </div>
+            <div class="auth-item">
+              <div style="flex:1">
+                <div class="t-sm strong">大模型调用脱敏 <span class="badge badge-brand">默认开启</span></div>
+                <div class="t-xs muted mt8">送入大模型前自动剥离姓名、手机号、身份证、住址等直接标识符。</div>
+              </div>
+              <span class="t-xs dim">不可关闭</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-head"><h3>数据留存</h3></div>
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>数据类型</th><th>保留策略</th><th>当前状态</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">简历原文与解析结果</td><td>长期保存，直到你主动删除</td><td><span class="badge badge-ok">1 份在库</span></td></tr>
+                <tr><td class="strong">面试音频</td><td>90 天后自动清理</td><td><span class="badge badge-warn">最早一批 2026-11-29 到期</span></td></tr>
+                <tr><td class="strong">转写文本</td><td>长期保存（音频清理后仍可查看）</td><td><span class="badge badge-ok">8 场</span></td></tr>
+                <tr><td class="strong">评估报告</td><td>长期保存</td><td><span class="badge badge-ok">8 份</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt16" style="border-color:var(--danger-200)">
+          <div class="card-head"><h3 style="color:var(--danger-600)">删除数据</h3><span class="sub">删除后进入 7 天宽限期，逾期将物理删除且不可恢复</span></div>
+          <div class="card-body">
+            <div class="row-between" style="padding:8px 0">
+              <div><div class="t-sm strong">删除单场面试记录</div><div class="t-xs muted">含音频、转写、报告与能力快照</div></div>
+              <button class="btn btn-sm btn-danger" onclick="toast('演示原型：选择场次后删除')">选择场次</button>
+            </div>
+            <div class="sep"></div>
+            <div class="row-between" style="padding:8px 0">
+              <div><div class="t-sm strong">删除指定简历</div><div class="t-xs muted">级联清理解析结果与关联考察点</div></div>
+              <button class="btn btn-sm btn-danger" onclick="toast('演示原型：选择简历后删除')">选择简历</button>
+            </div>
+            <div class="sep"></div>
+            <div class="row-between" style="padding:8px 0">
+              <div>
+                <div class="t-sm strong" style="color:var(--danger-600)">删除全部个人数据</div>
+                <div class="t-xs muted">注销账号并清理所有简历、录音、报告、订单记录</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="openDeleteModal()">申请删除</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 10. 运营后台 ============ -->
+    <section class="page" id="page-admin">
+      <div class="page-inner wide">
+
+        <div class="grid g4">
+          <div class="card kpi">
+            <div class="k-label">日活用户</div>
+            <div class="k-value">—</div>
+            <div class="k-delta">暂无数据</div>
+            <div class="k-spark"><span class="t-xs muted">暂无数据</span></div>
+          </div>
+          <div class="card kpi">
+            <div class="k-label">今日面试场次</div>
+            <div class="k-value">—</div>
+            <div class="k-delta">暂无数据</div>
+            <div class="k-spark"><span class="t-xs muted">暂无数据</span></div>
+          </div>
+          <div class="card kpi">
+            <div class="k-label">完成率</div>
+            <div class="k-value">—</div>
+            <div class="k-delta">暂无数据</div>
+            <div class="k-spark"><span class="t-xs muted">暂无数据</span></div>
+          </div>
+          <div class="card kpi">
+            <div class="k-label">单场平均成本</div>
+            <div class="k-value">—</div>
+            <div class="k-delta">暂无数据</div>
+            <div class="k-spark"><span class="t-xs muted">暂无数据</span></div>
+          </div>
+        </div>
+
+        <div class="grid g-side-l mt16">
+          <div class="card">
+            <div class="card-head"><h3>近 14 天面试场次</h3></div>
+            <div class="card-body">
+              <div class="empty" style="padding:48px 20px"><p>暂无数据</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>会员转化漏斗</h3></div>
+            <div class="card-body">
+              <div class="t-xs muted" style="margin-bottom:14px">暂无数据 · 产品上线后将自动追踪以下环节</div>
+              <div style="margin-bottom:14px">
+                <div class="row-between t-sm"><span>注册用户</span><span class="mono strong">—</span></div>
+                <div class="bar mt8"></div>
+              </div>
+              <div style="margin-bottom:14px">
+                <div class="row-between t-sm"><span>完成 1 场面试</span><span class="mono strong">—</span></div>
+                <div class="bar mt8"></div>
+              </div>
+              <div style="margin-bottom:14px">
+                <div class="row-between t-sm"><span>用完免费额度</span><span class="mono strong">—</span></div>
+                <div class="bar mt8"></div>
+              </div>
+              <div style="margin-bottom:14px">
+                <div class="row-between t-sm"><span>进入套餐页</span><span class="mono strong">—</span></div>
+                <div class="bar mt8"></div>
+              </div>
+              <div>
+                <div class="row-between t-sm"><span>付费转化</span><span class="mono strong">—</span></div>
+                <div class="bar mt8"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2 mt16">
+          <div class="card">
+            <div class="card-head"><h3>最近订单</h3><div class="right"><button class="btn btn-sm">全部订单</button></div></div>
+            <div class="card-body" style="padding:0">
+              <table class="table">
+                <thead><tr><th>订单号</th><th>用户</th><th>商品</th><th>金额</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="5"><div class="empty" style="padding:36px 16px"><p>暂无订单</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>报告质量抽检</h3><span class="sub">用于提示词迭代</span></div>
+            <div class="card-body" style="padding:0">
+              <table class="table">
+                <thead><tr><th>报告编号</th><th>岗位</th><th>评分一致性</th><th>证据完整度</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td colspan="5"><div class="empty" style="padding:36px 16px"><p>暂无抽检记录</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     登录 / 注册页（独立全屏）
+     ============================================================ -->
+<div class="login-wrap" id="loginView">
+  <div class="login-left">
+    <div class="l-brand">
+      <div class="brand-mark">面</div>
+      <span>模拟面试 AI 助手</span>
+    </div>
+    <h1>把每一次练习<br>变成一次真实的进步</h1>
+    <p class="l-desc">上传简历、选定目标岗位，与 AI 面试官进行一场完整的语音模拟面试，结束后拿到一份带证据的评估报告。</p>
+    <div class="l-list">
+      <div class="l-item"><div class="l-item-n">1</div><div><b>简历 × 岗位驱动</b><span>题目来自你自己的经历与目标 JD，而非通用题库</span></div></div>
+      <div class="l-item"><div class="l-item-n">2</div><div><b>真语音、会追问</b><span>开口作答，AI 会像真人一样对含糊的回答继续追问</span></div></div>
+      <div class="l-item"><div class="l-item-n">3</div><div><b>每条评价都有证据</b><span>扣分处引用你的原话或录音时间点，不做主观判断</span></div></div>
+      <div class="l-item"><div class="l-item-n">4</div><div><b>看得见的成长</b><span>六维能力随场次变化，薄弱点自动识别</span></div></div>
+    </div>
+    <div class="l-foot">© 2026 模拟面试 AI 助手 · 数据全程加密，可随时删除</div>
+  </div>
+
+  <div class="login-right">
+    <button class="login-theme" onclick="toggleTheme()" title="切换深色 / 浅色"><span id="loginThemeIcon">☾</span> <span id="loginThemeText">深色</span></button>
+    <div class="login-form">
+      <h2>欢迎回来</h2>
+      <p class="t-sm muted mb16">登录后继续你的面试练习</p>
+
+      <div class="login-tabs" id="loginTabs">
+        <button class="login-tab active" data-tab="phone" onclick="switchLoginTab('phone')">手机验证码</button>
+        <button class="login-tab" data-tab="password" onclick="switchLoginTab('password')">账号密码</button>
+      </div>
+
+      <div id="loginPhonePanel">
+        <div class="field">
+          <label>手机号</label>
+          <div class="phone-input">
+            <input class="input" value="+86" style="width:66px;flex:0 0 66px;text-align:center" readonly>
+            <input class="input" id="loginPhone" placeholder="请输入手机号">
+          </div>
+        </div>
+        <div class="field">
+          <label>验证码</label>
+          <div class="code-input">
+            <input class="input" id="loginCode" placeholder="6 位验证码（演示可留空）">
+            <button class="btn" style="flex:0 0 108px" onclick="toast('验证码已发送（演示）')">获取验证码</button>
+          </div>
+        </div>
+        <label class="checkbox mb12">
+          <input type="checkbox">
+          <span>我已阅读并同意《用户协议》《隐私政策》，并理解本产品会处理我的简历与录音数据</span>
+        </label>
+        <button class="btn btn-primary btn-lg btn-block" onclick="doLoginByPhone()">登录 / 注册</button>
+        <div class="t-xs muted mt12" style="line-height:1.6">演示测试账号：13800000001（免费版）· 13800000002（会员）</div>
+      </div>
+
+      <div id="loginPwdPanel" style="display:none">
+        <div class="field">
+          <label>管理员账号</label>
+          <input class="input" id="loginUser" placeholder="请输入管理员账号">
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input class="input" id="loginPass" type="password" placeholder="请输入密码">
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" onclick="doLoginByPassword()">管理员登录</button>
+        <div class="t-xs muted mt12" style="line-height:1.6">演示管理员账号：root · 密码：root（仅演示，生产环境严禁）</div>
+      </div>
+
+      <div class="login-divider">或使用以下方式</div>
+      <div class="oauth-row">
+        <button class="oauth-btn" onclick="toast('演示原型：微信登录')">微信登录</button>
+        <button class="oauth-btn" onclick="toast('演示原型：QQ 登录')">QQ 登录</button>
+      </div>
+
+      <div class="login-switch">
+        还没有账号？<a href="javascript:void(0)" onclick="toast('演示原型：注册功能待开放')">立即注册</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗：删除全部数据 -->
+<div class="modal-mask" id="deleteModal">
+  <div class="modal">
+    <div class="modal-head"><h3>申请删除全部个人数据</h3></div>
+    <div class="modal-body">
+      <div class="notice danger mb12">
+        <span class="ic">⚠</span>
+        <div>此操作不可撤销。删除后进入 <b>7 天宽限期</b>，期间可恢复；逾期将物理删除，无法找回。</div>
+      </div>
+      将被删除的内容：
+      <ul style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+        <li>· 2 份简历及其解析结果</li>
+        <li>· 8 场面试的音频、转写文本与评估报告</li>
+        <li>· 全部能力快照与成长档案</li>
+        <li>· 订单与支付记录（依法需保留的部分除外）</li>
+      </ul>
+      <div class="field mt16">
+        <label>请输入手机号后四位以确认</label>
+        <input class="input" placeholder="****">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn btn-danger" onclick="closeModal(); toast('删除申请已提交，7 天内可撤销')">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="endModal">
+  <div class="modal">
+    <div class="modal-head"><h3>结束本场面试？</h3></div>
+    <div class="modal-body">
+      <div class="notice warn mb12">
+        <span class="ic">⚠</span>
+        <div>结束后立即停止录音与播报，并直接生成评估报告。未作答的题目会记为空缺，<b>无法回到本场继续补答</b>。</div>
+      </div>
+      <div class="t-sm muted" id="endModalMeta"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeEndModal()">继续面试</button>
+      <button class="btn btn-danger" onclick="confirmEndInterview()">结束并生成报告</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="skipModal">
+  <div class="modal">
+    <div class="modal-head"><h3>跳过本题？</h3></div>
+    <div class="modal-body">
+      <div class="notice warn mb12">
+        <span class="ic">⚠</span>
+        <div>本题将标记为「空缺」并直接计入评分，跳过后将进入下一题，<b>无法回到本题补答</b>。</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeSkipModal()">继续作答</button>
+      <button class="btn btn-warn" onclick="confirmSkip()">确认跳过</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 隐藏文件输入：上传简历 -->
+<input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt" style="display:none" onchange="onResumeFileChange(event)">
+
+<!-- 弹窗：新建目标岗位 -->
+<div class="modal-mask" id="newJobModal">
+  <div class="modal">
+    <div class="modal-head"><h3>新建目标岗位</h3></div>
+    <div class="modal-body">
+      <div class="field">
+        <label>岗位名称</label>
+        <input class="input" id="njName" type="text" placeholder="如：前端工程师">
+      </div>
+      <div class="field">
+        <label>公司（选填）</label>
+        <input class="input" id="njCompany" type="text" placeholder="如：字节跳动">
+      </div>
+      <div class="field">
+        <label>JD（职位描述）</label>
+        <textarea class="input" id="njJd" rows="5" placeholder="粘贴岗位职责与任职要求…"></textarea>
+      </div>
+      <label class="checkbox"><input type="checkbox" id="njDefault"> 设为默认岗位（影响发起面试时的默认选中）</label>
+      <div class="t-xs muted" style="margin-top:10px">提交后标记为「待解析」，演示原型不做真实 JD 解析。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeNewJobModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitNewJob()">保存岗位</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<Slide style={{ background: '#FFFFFF', padding: '20px 40px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 96 }}>
+      <Box style={{ width: 8, height: 56, background: '#1E4FA8' }} />
+      <Box>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>AI 适配层：把不确定性关在门外</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>Design for Replaceability · 契约即文档，实现可替换</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 487, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ width: 700, background: '#F7F9FC', border: '1px solid #D6DCE5', padding: '18px 20px' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>统一契约：所有实现返回同一类型</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 10, lineHeight: 1.6 }}>
+          业务层只依赖协议，不依赖任何具体模型。出题、追问、评分、范例全部走同一组方法签名。
+        </Text>
+        <Box style={{ marginTop: 14 }}>
+          <CodeBlock
+            code={`class LLMAdapter(Protocol):
+    async def generate_question(
+        self, plan_point: dict, persona_style: str,
+        difficulty: str, asked_exam_points: list[str],
+        context: Optional[dict] = None,   # 简历明细注入
+    ) -> dict: ...
+
+    async def decide_followup(
+        self, answer_text: str, answer_duration_ms: int,
+        question_content: str, exam_point: str,
+        round_no: int, persona_style: str,
+    ) -> FollowupDecision: ...            # 追问 / 下一题
+
+    async def generate_reference(
+        self, question_content: str, answer_text: str,
+        exam_point: str, is_vip: bool, stage: str = "",
+    ) -> ReferenceResult: ...`}
+            language='python'
+            width={658}
+            fontSize={13}
+            theme='github-light'
+          />
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', padding: '16px 18px' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>为什么先做抽象</Text>
+          <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 10, lineHeight: 1.7 }}>
+            真实模型调用有成本、有延迟，还存在限流与不可用风险。若业务代码直接写死调用，模型一换就要全量返工。
+          </Text>
+        </Box>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', padding: '16px 18px' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>当前实现与切换方式</Text>
+          <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 10, lineHeight: 1.7 }}>
+            当前使用<span style={{ fontWeight: 'bold', color: '#D9534F' }}>离线实现</span>，保证全流程可跑通、可离线演示。
+          </Text>
+          <Box style={{ background: '#F0F5FC', padding: '10px 12px', marginTop: 12 }}>
+            <Text style={{ fontSize: 17, color: '#1A2230' }}>AI_PROVIDER = mock → openai</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 10, lineHeight: 1.6 }}>
+            改一行配置即可替换为真实模型，业务代码零改动。
+          </Text>
+        </Box>
+        <Box style={{ background: '#0E3F8C', padding: '16px 18px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 6, height: 40, background: '#FFC107' }} />
+          <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.5 }}>
+            能力可以后补，架构不能后补
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 24 }} />
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>AI 模拟面试助手 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>05 / 09</Text>
+    </Box>
+  </Box>
+</Slide>

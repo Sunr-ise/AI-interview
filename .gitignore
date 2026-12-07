@@ -1,0 +1,40 @@
+# ---------- 依赖 ----------
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---------- 构建产物 ----------
+frontend/dist/
+dist/
+build/
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 用户上传文件（隐私） ----------
+backend/uploads/
+uploads/
+
+# ---------- 运行时缓存与日志 ----------
+.vite/
+.vite-temp/
+__pypackages__/
+*.log
+.slidep/
+
+# ---------- PPT 备份 ----------
+*.bak-*.pptx
+
+# ---------- AI 工具本地记忆 ----------
+.workbuddy/
+
+# ---------- 编辑器与系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

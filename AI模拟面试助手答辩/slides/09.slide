@@ -1,0 +1,30 @@
+<Slide style={{ background: '#0E3F8C', padding: '40px 60px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+    <Text style={{ fontSize: 20, color: '#B5D4F4' }}>端到端走查</Text>
+    <Box style={{ height: 10 }} />
+    <Text style={{ fontSize: 150, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>26</Text>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold', marginTop: 8 }}>项断言全部通过</Text>
+    <Box style={{ height: 32 }} />
+    <Text style={{ fontSize: 16, color: '#B5D4F4' }}>录音可用 · 追问相关 · 题目贴合 · 报告有指引</Text>
+    <Box style={{ height: 56 }} />
+    <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>演示</Text>
+    <Box style={{ height: 12 }} />
+    <Box style={{ flexDirection: 'row', gap: 14 }}>
+      <Box style={{ background: '#FFFFFF', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>① 注册登录</Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>② 上传简历</Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>③ 配置岗位</Text>
+      </Box>
+      <Box style={{ background: '#FFC107', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>④ 语音面试</Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>⑤ 评估报告</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

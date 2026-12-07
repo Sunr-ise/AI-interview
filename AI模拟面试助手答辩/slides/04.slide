@@ -1,0 +1,85 @@
+<Slide style={{ background: '#FFFFFF', padding: '20px 40px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 96 }}>
+      <Box style={{ width: 8, height: 56, background: '#1E4FA8' }} />
+      <Box>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>项目数据</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>Project Data · 核心业务表已有真实运行数据</Text>
+      </Box>
+      <Box style={{ marginLeft: 'auto', flexDirection: 'row', gap: 28 }}>
+        <Box style={{ alignItems: 'center' }}>
+          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8' }}>72</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>累计记录</Text>
+        </Box>
+        <Box style={{ alignItems: 'center' }}>
+          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8' }}>6</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>核心业务表</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ height: 16 }} />
+
+    <Box style={{ flex: 1, flexDirection: 'column' }}>
+      <Box style={{ flexDirection: 'row', background: '#1E4FA8', padding: '14px 24px' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>表</Text>
+        <Text style={{ flex: 1, fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>行数</Text>
+        <Text style={{ flex: 3, fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>说明</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', background: '#F0F5FC', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>user</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>5</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>注册用户</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>resume</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>4</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>上传简历</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', background: '#F0F5FC', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>interview_session</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>15+</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>面试场次</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>interview_question</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>26</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>面试题目</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', background: '#F0F5FC', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>interview_answer</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>11</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>作答记录</Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', padding: '13px 24px', alignItems: 'center' }}>
+        <Text style={{ flex: 2, fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>evaluation_report</Text>
+        <Text style={{ flex: 1, fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>11</Text>
+        <Text style={{ flex: 3, fontSize: 20, color: '#1A2230' }}>评估报告</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 12 }} />
+    <Box style={{ background: '#F7F9FC', borderLeft: '4px solid #1E4FA8', padding: 14 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>为什么只列 6 张表？</Text>
+      <Box style={{ height: 4 }} />
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>
+        完整数据库共设计 47 张表，覆盖用户、简历、岗位、面试、报告、成长、会员、合规 8 个域。这里只展示核心业务表，其余 41 张是配置、字典、日志与合规支撑表，在演示账号下当前未产生业务数据。表结构完整、核心链路已通。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 24 }} />
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>AI 模拟面试助手 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>04 / 09</Text>
+    </Box>
+  </Box>
+</Slide>

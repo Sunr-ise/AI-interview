@@ -1,0 +1,44 @@
+<Slide style={{ background: '#FFFFFF', padding: '20px 40px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 96 }}>
+      <Box style={{ width: 8, height: 56, background: '#1E4FA8' }} />
+      <Box>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>重点模块二：追问内容感知算法</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>Content-Aware Follow-up · 让追问真的接得上你的回答</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 16 }} />
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ height: 16 }} />
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, height: 90 }}>
+        <Box style={{ flex: 1, background: '#FFF5F5', border: '1px solid #F1B0B0', padding: '14px 18px' }}>
+          <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#C9302C' }}>改造前</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230', marginTop: 6, lineHeight: 1.45 }}>从固定列表随机抽追问 — 与回答无关，像在背台词</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F8EE', border: '1px solid #B5D4A0', padding: '14px 18px' }}>
+          <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#3D8B3D' }}>改造后</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230', marginTop: 6, lineHeight: 1.45 }}>提取回答中的技术词，按策略生成真正追问</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', padding: '16px 20px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>四级追问决策</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.7 }}>
+          ① 触发判断：回答是否过于简短或回避关键词 · ② 关键词提取：从 TECH_KEYWORDS / PROCESS_KEYWORDS 词表里抓技术词 · ③ 策略选择：技术追问 / 过程追问 / 默认追问 · ④ 措辞改写：把通用追问改成"你刚才提到了 X，能展开讲讲吗"
+        </Text>
+      </Box>
+      <Box style={{ background: '#0E3F8C', padding: '14px 20px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Box style={{ width: 6, height: 36, background: '#FFC107' }} />
+        <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>
+          一个简单的算法，比一个花哨的模型更能解决问题
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 24 }} />
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>AI 模拟面试助手 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>07 / 09</Text>
+    </Box>
+  </Box>
+</Slide>

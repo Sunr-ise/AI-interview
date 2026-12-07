@@ -1,0 +1,53 @@
+<Slide style={{ background: '#FFFFFF', padding: '48px 56px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'row', gap: 40 }}>
+    <Box style={{ width: '58%', height: '100%', justifyContent: 'space-between' }}>
+      <Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 6, height: 26, background: '#1E4FA8' }} />
+          <Text style={{ fontSize: 18, color: '#4A5568', letterSpacing: 1 }}>课程设计答辩 · AI 应用方向</Text>
+        </Box>
+        <Text style={{ fontSize: 66, fontWeight: 'bold', color: '#0E3F8C', marginTop: 44, lineHeight: 1.15 }}>
+          AI 模拟面试助手
+        </Text>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', marginTop: 14, lineHeight: 1.2 }}>
+          设计与实现
+        </Text>
+        <Text style={{ fontSize: 17, color: '#8B97A8', marginTop: 22, lineHeight: 1.5 }}>
+          An AI-Driven Mock Interview Assistant:<br />Design and Implementation
+        </Text>
+      </Box>
+      <Box>
+        <Box style={{ height: 2, width: '100%', background: '#D6DCE5' }} />
+        <Box style={{ flexDirection: 'row', marginTop: 22, gap: 48 }}>
+          <Box>
+            <Text style={{ fontSize: 14, color: '#8B97A8' }}>答辩人</Text>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold', marginTop: 6 }}>[ 姓名 ]</Text>
+          </Box>
+          <Box>
+            <Text style={{ fontSize: 14, color: '#8B97A8' }}>完成方式</Text>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold', marginTop: 6 }}>一人独立开发</Text>
+          </Box>
+          <Box>
+            <Text style={{ fontSize: 14, color: '#8B97A8' }}>时间</Text>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold', marginTop: 6 }}>2026.09</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ width: '42%', height: '100%', background: '#0E3F8C', padding: '36px 32px', justifyContent: 'space-between' }}>
+      <Box style={{ border: '1px solid #3D7BD9', height: 120 }} />
+      <Box>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.5 }}>
+          独立完成
+        </Text>
+        <Text style={{ fontSize: 17, color: '#B5D4F4', marginTop: 14, lineHeight: 1.9 }}>
+          需求分析 · 数据库设计<br />后端服务 · 前端交互<br />AI 适配层 · 算法实现
+        </Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 8 }}>
+        <Box style={{ width: 40, height: 4, background: '#3D7BD9' }} />
+        <Box style={{ width: 16, height: 4, background: '#FFC107' }} />
+      </Box>
+    </Box>
+  </Box>
+</Slide>
